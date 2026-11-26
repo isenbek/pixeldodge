@@ -99,13 +99,40 @@ if [[ -n "$DRY" ]]; then
   for f in /etc/nginx/sites-enabled/*; do [[ "$f" == "$LIVE" ]] || ln -s "$f" "$T/sites-enabled/$(basename "$f")"; done
   # the new file as kit setup --nginx would put it: the template, with the live file's certbot lines
   python3 - "$LIVE" "deploy/$HOST.nginx" "$T/sites-enabled/$HOST.nginx" <<'PY' || die "could not lay certbot's lines over the template"
-import subprocess, sys
+import re, subprocess, sys
 live = subprocess.run(["sudo", "cat", sys.argv[1]], capture_output=True, text=True, check=True).stdout
 repo, out = open(sys.argv[2]).read(), sys.argv[3]
-cert = [l for l in live.splitlines() if "# managed by Certbot" in l and not l.strip().startswith(("if ", "return ", "}", "server", "listen 80", "server_name"))]
-first = repo.index("server {") + len("server {")
-open(out, "w").write(repo[:first] + "\n" + "\n".join(cert) + repo[first:])
-print(f"  {len(cert)} certbot lines laid in")
+def blocks(text):
+    """each top-level server block as (start, end, its server_name line), by counting braces"""
+    found, i = [], 0
+    for m in re.finditer(r"^server\s*\{", text, re.M):
+        if m.start() < i: continue
+        depth, j = 0, m.end() - 1
+        while j < len(text):
+            depth += {"{": 1, "}": -1}.get(text[j], 0)
+            if depth == 0: break
+            j += 1
+        body = text[m.start():j + 1]
+        name = re.search(r"^\s*server_name\s+([^;]+);", body, re.M)
+        found.append((m.start(), j + 1, name[1].split() if name else []))
+        i = j + 1
+    return found
+# certbot's lines in each live server block (the 443 listens and the ssl lines), laid into the template's block of
+# the same server_name, as certbot install puts them back: a host with www has two blocks, each its own lines
+skip = ("if ", "return ", "}", "server", "listen 80", "server_name")
+want = {}
+for a, b, names in blocks(live):
+    lines = [l for l in live[a:b].splitlines() if "# managed by Certbot" in l and not l.strip().startswith(skip)]
+    if lines and names: want.setdefault(names[0], []).extend(lines)
+laid = 0
+for a, b, names in sorted(blocks(repo), reverse=True):
+    lines = want.get(names[0]) if names else None
+    if not lines: continue
+    at = repo.index("{", a) + 1
+    repo = repo[:at] + "\n" + "\n".join(lines) + repo[at:]
+    laid += len(lines)
+open(out, "w").write(repo)
+print(f"  {laid} certbot lines laid in, each into its own server block")
 PY
   sed "s#/etc/nginx/sites-enabled/#$T/sites-enabled/#g" /etc/nginx/nginx.conf > "$T/nginx.conf"
   sudo nginx -t -c "$T/nginx.conf" >/dev/null 2>&1 || { sudo nginx -t -c "$T/nginx.conf" 2>&1 | tail -3 >&2; rm -rf "$T"; die "nginx -t refuses the box's configuration with the new site file"; }
