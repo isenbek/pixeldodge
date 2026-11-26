@@ -8,3 +8,5 @@ show: true
 # a bare domain: www.pixeldodge.com goes to it (kit nginx writes the redirect, kit setup names both on the certificate)
 www: true
 api: { port: 8340 }
+# every word on a page comes from src/copy, in all three languages (kit check fails on a word written into a page)
+copy: strict

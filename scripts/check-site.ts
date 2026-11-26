@@ -75,8 +75,12 @@ ok(early === "rgb(226, 231, 235)", `reload: the page is Paper before the app run
 
 // 4. share with a QR code
 await page.goto(`${origin}/theme`, { waitUntil: "networkidle0" });
-ok(await clickText("button", "Share this theme"), "Share this theme opens the panel");
-await sleep(500); await clickText("button", "QR code"); await sleep(300);
+// since kit v0.3.219 the first tap copies the link; More ways to share then opens the panel (or the panel opens
+// at once where the browser will not copy)
+ok(await clickText("button", "Share this theme"), "Share this theme copies the link");
+await page.waitForSelector(".share-more-ways, dialog[open]", { timeout: 8000 }).catch(() => null);
+await clickText("button.share-more-ways", "More ways to share"); await sleep(500);
+await clickText("button", "QR code"); await sleep(300);
 ok(await page.evaluate(() => [...document.querySelectorAll("svg path")].some((p) => (p.getAttribute("d")?.length ?? 0) > 2000)), "the panel draws a QR code");
 
 // 5. sensors
