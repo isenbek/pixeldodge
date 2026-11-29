@@ -2,7 +2,8 @@
 // opens with no error and the frame carries the name and the mark at phone width; the footer and the Menu offer a Sign
 // in (the kit's shared account service); the Menu lists the doors; a theme pick survives a reload with no flash; the
 // share panel draws a QR code; the sensors page has its tiles; the app opens offline; Your files keeps a picked file.
-// This app's own: Home says what the game is and links to it; the game opens as a page of its own, outside the app's
+// This app's own: Home says what the game is and links to it; the interview (/firefighter) has its questions, its
+// answers and its PDF; the game opens as a page of its own, outside the app's
 // frame, with its engine and fonts from this site and nothing from another host, draws its menu, starts a match from
 // PLAY, and opens again with no network (the app's worker keeps it). The API: the base routes. Ends in ALL OK or a failure.
 //   bun run scripts/check-site.ts [origin]      default http://127.0.0.1:4451
@@ -41,7 +42,7 @@ const text = (sel: string) => page.evaluate((s) => document.querySelector(s)?.te
 const clickText = (sel: string, t: string) => page.evaluate((s, t) => { const el = [...document.querySelectorAll<HTMLElement>(s)].find((e) => e.textContent?.includes(t)); el?.click(); return !!el; }, sel, t);
 
 // 1. every page, the frame, no Sign in
-for (const p of ["/", "/theme", "/sensors", "/scan", "/app", "/share", "/account", "/files", "/developers", "/nowhere"]) {
+for (const p of ["/", "/theme", "/sensors", "/scan", "/app", "/share", "/account", "/files", "/developers", "/firefighter", "/nowhere"]) {
   await page.goto(`${origin}${p}`, { waitUntil: "networkidle0" });
   const h1 = await text("main h1"), brand = await text("header .brand");
   const logo = await page.evaluate(() => (document.querySelector("header .brand img") as HTMLImageElement | null)?.naturalWidth ?? 0);
@@ -63,6 +64,13 @@ ok(/king-of-the-hill/.test(await text("main .lede")) && playHref === GAME && pan
 const licences = await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>("main .src a")].map((x) => x.getAttribute("href") ?? "").filter((h) => h.startsWith("/play/")));
 const licSt = await Promise.all(licences.map((h) => fetch(`${origin}${h}`).then((r) => r.status).catch(() => 0)));
 ok(licences.length === 3 && licSt.every((x) => x === 200), `the three licence texts are served (${licSt.join(", ")})`);
+
+// 2b. the interview: signed out, every question with its answer, and a link to its PDF, which the site serves as a PDF
+await page.goto(`${origin}/firefighter`, { waitUntil: "networkidle0" });
+const iv = await page.evaluate(() => ({ q: document.querySelectorAll("main .md-qa dt").length, a: document.querySelectorAll("main .md-qa dd").length, pdf: document.querySelector('main [data-k="pdf"]')?.getAttribute("href") ?? "", lede: document.querySelector("main .lede")?.textContent ?? "" }));
+ok(iv.q === 24 && iv.a === 24 && /Grand Rapids firefighter/.test(iv.lede), `/firefighter: the interview, ${iv.q} questions and ${iv.a} answers`);
+const pdf = await fetch(`${origin}${iv.pdf}`).then(async (r) => ({ st: r.status, type: r.headers.get("content-type") ?? "", head: new TextDecoder().decode((await r.arrayBuffer()).slice(0, 5)) })).catch(() => ({ st: 0, type: "", head: "" }));
+ok(iv.pdf === "/interviews/firefighter.pdf" && pdf.st === 200 && /pdf/.test(pdf.type) && pdf.head === "%PDF-", `the interview links its PDF, served as one (${iv.pdf}: ${pdf.st}, ${pdf.type})`);
 
 // 3. a theme pick survives a reload with no flash (the default is Steel; pick the kit's Paper)
 await page.goto(`${origin}/theme`, { waitUntil: "networkidle0" });

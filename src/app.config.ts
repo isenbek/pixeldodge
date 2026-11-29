@@ -34,12 +34,15 @@ export const APP: AppConfig = {
     { path: "/app", title: "This app", card: "plain", index: true, kicker: "app", description: "Install MAD Protocol on your phone or computer. It works offline." },
     { path: "/developers", title: "Use it from a program", card: "plain", index: true, kicker: "from a program",
       description: "An AI assistant (MCP), a script or a spreadsheet using MAD Protocol as you, with a token: how to get one, how to connect, and every endpoint of its API." },
+    { path: "/firefighter", title: "An interview with a firefighter", card: "plain", index: true, kicker: "interview",
+      description: "An interview with a Grand Rapids firefighter, recorded on 23 November 2026: how the career started, a typical day, the hardest part, and advice for someone starting out. Edited for length and clarity." },
     { path: "/account", title: "Your account", card: "plain", index: false, kicker: "account", description: "Sign in to MAD Protocol with a passkey: one account for every tinymachines app." },
     { path: "/files", title: "Your files", card: "plain", index: false, kicker: "files", description: "Your files: kept on this device and, signed in, in your account, so every device you sign in on has them." },
     { path: "/share", title: "Shared with MAD Protocol", card: "plain", index: false, kicker: "share", description: "What you have shared here from other apps. It lands in Your files." },
   ],
   // the game is a page of its own (site/, copied to /play/ by scripts/game.sh): a full load, never the app's shell
-  outside: /^\/(api|play)(\/|$)/,
+  // the interview's PDF (public/interviews/) is a file of its own too: opened by the browser, never the app's shell
+  outside: /^\/(api|play|interviews)(\/|$)/,
   notHere: "MAD Protocol, a king-of-the-hill shooter, and how to play it.",
   doors: [
     { id: "play", title: "Play", hint: "The game.", pages: [

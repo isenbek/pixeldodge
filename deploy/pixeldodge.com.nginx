@@ -82,7 +82,7 @@ server {
     # the pages of the table a search engine may list (v0.3.220, the sharing engine's E3): a search or AI crawler on
     # the box's agent list gets the page's agent page from kit-cdn (its words from the copy files, its default data,
     # its links), at the same address; a person, and any other agent, gets the app
-    location ~ "^/(?:app|developers|scan|sensors|theme)?$" {
+    location ~ "^/(?:app|developers|firefighter|scan|sensors|theme)?$" {
         error_page 419 = @kit_search;
         recursive_error_pages on;
         if ($kit_agent = search) { return 419; }

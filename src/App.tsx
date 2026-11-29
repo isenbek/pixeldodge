@@ -17,6 +17,7 @@ import FilesPage from "@tinymachines/kit/pages/FilesPage";
 import DevelopersPage from "@tinymachines/kit/pages/DevelopersPage";
 import { app } from "@tinymachines/kit/app";
 import Home from "./pages/Home";
+import Interview from "./pages/Interview";
 import { tc, useCopy } from "@tinymachines/kit/lib/copy";
 
 function NotHere({ path }: { path: string }) {
@@ -41,6 +42,7 @@ export function App() {
   else if (path === "/account") page = <Account />;
   else if (path === "/files") page = <FilesPage />;
   else if (path === "/developers") page = <DevelopersPage />;
+  else if (path === "/firefighter") page = <Interview />;
   else page = <NotHere path={path} />;
   return (
     <>

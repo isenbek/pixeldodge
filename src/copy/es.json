@@ -122,6 +122,11 @@
         "title": "Compartido con MAD Protocol",
         "kicker": "compartir",
         "description": "Lo que has compartido aquí desde otras apps. Llega a Tus archivos."
+      },
+      "/firefighter": {
+        "title": "Una entrevista con un bombero",
+        "kicker": "entrevista",
+        "description": "Una entrevista con un bombero de Grand Rapids, grabada el 23 de noviembre de 2026: cómo empezó, un día típico, lo más difícil del trabajo y consejos para quien empieza. Editada para abreviarla y darle claridad."
       }
     },
     "doors": {
@@ -176,6 +181,113 @@
             "hint": "Un asistente de IA o un script, con un token."
           }
         }
+      }
+    }
+  },
+  "interview": {
+    "kicker": "entrevista",
+    "title": "Una entrevista con un bombero",
+    "lede": "Una entrevista con un bombero de Grand Rapids, grabada el 23 de noviembre de 2026. Editada para abreviarla y darle claridad.",
+    "pdf": "Leerla en PDF",
+    "pdfNote": "La misma entrevista, en un archivo para imprimir o guardar (en inglés).",
+    "q": "Quien entrevista",
+    "a": "Bombero",
+    "qa": {
+      "q01": {
+        "q": "Para empezar, ¿qué te hizo elegir esta carrera?",
+        "a": "Siempre he querido ser bombero, desde que era pequeño. Mi mamá todavía guarda uno de los dibujos que hice en el kínder, todo eso de \"quiero ser bombero\". Mi papá es paramédico y fue bombero voluntario. Así que para mí siempre fue algo que quería hacer."
+      },
+      "q02": {
+        "q": "¿Tu mamá es policía, por casualidad?",
+        "a": "No, es enfermera."
+      },
+      "q03": {
+        "q": "A toda la familia le gusta ayudar a la gente.",
+        "a": "Sí."
+      },
+      "q04": {
+        "q": "¿Cómo empezaste en este trabajo?",
+        "a": "No crecí aquí. Crecí en un pueblo pequeño al otro lado del estado. Empecé como bombero voluntario a los 18 años. El colegio comunitario de mi zona tiene un programa de ciencia del fuego, así que empecé a mirar su programa de estudios, entré en el departamento de bomberos local y les pregunté: ¿hay algo que debería estar pensando en hacer? Me apoyaron por completo y me animaron a sacar mi licencia de técnico en emergencias médicas (EMT), cosas que me ayudarían a destacar al buscar un puesto de carrera.\n\nEn ese momento estábamos en la recesión, más o menos en 2008, así que los trabajos de bombero eran muy difíciles de conseguir. Los empleos públicos en general estaban de capa caída por la crisis financiera, así que era una época súper competitiva para entrar en cualquier departamento de bomberos. Empecé a trabajar como bombero de carrera en un departamento pequeño allá arriba en Glen Arbor, donde están las dunas de Sleeping Bear. Incluso para ese departamento tenías que tener tu Bombero 1 y 2, y tenías que tener tu EMT. Creo que unas 30 personas se presentaron a ese puesto, para un departamento de bomberos perdido en medio de la nada.\n\nLuego, cuando vine aquí, hice el examen en 2011, y otra vez en 2016, cuando me contrataron. Cada una de esas veces, cerca de 1.200 personas se presentaban al puesto. Muchísima gente."
+      },
+      "q05": {
+        "q": "¿Cómo es un día típico? Eso ya lo respondimos, pero ¿cómo son los otros días?",
+        "a": "Los lunes son un día de bastante trabajo físico, para asegurarnos de que todo el equipo esté listo. El resto de los días entre semana, martes, miércoles, jueves y viernes, tenemos dos periodos de trabajo y una hora de almuerzo más o menos a la mitad. Pero hay un enfoque mucho mayor en el bienestar y en estar descansados y cosas así, porque estamos de guardia 24 horas seguidas.\n\nA veces tenemos un entrenamiento programado al que tenemos que ir en nuestro centro de entrenamiento, en el que tú has estado. Otras veces salimos a hacer planes previos de edificios y visitas a los sitios, para estar listos para las emergencias, y así sabemos dónde están las llaves de paso del gas o dónde están las cajas de llaves en los distintos edificios.\n\nAsí que cada día es un poco distinto, pero todos los días hacemos algún tipo de entrenamiento relacionado con el trabajo. Lo que es igual todos los días es asegurarnos de que todo nuestro equipo esté listo y de que estamos listos para responder, y además casi todos los días podemos hacer ejercicio. Comemos juntos y hacemos las compras juntos, porque vivimos juntos todo el tiempo. Así que parte de nuestro día incluye ir a la tienda, revisar los cierres de calles, cosas así también."
+      },
+      "q06": {
+        "q": "¿Qué es lo que más disfrutas de este trabajo?",
+        "a": "Cada día es un poco distinto. Atendemos muchos de los mismos tipos de llamadas todos los días, alguien con dificultad para respirar, o un choque leve, y esas cosas se vuelven rutina hasta cierto punto. Pero cada una de esas llamadas y cada una de esas personas llamaron al 911 por una razón, ¿no? O alguien llamó al 911 porque pensó que alguien necesitaba ayuda. Así que lo que de verdad disfruto es poder estar ahí en el peor día de alguien para ayudarle."
+      },
+      "q07": {
+        "q": "Es bastante fuerte.",
+        "a": "Es fuerte, y a veces se vuelve un poco pesado. Llevo 18 años haciendo esto en total, diez aquí en la ciudad, y te desgasta. Tienes que encontrar maneras sanas de desahogarte y procesar las cosas, porque es mucho."
+      },
+      "q08": {
+        "q": "Lo entiendo. Perfecto para pasar a lo siguiente: ¿cuál es la parte más difícil de tu trabajo?",
+        "a": "La parte más difícil es más o menos lo mismo, ¿no? Es increíble poder ayudar a la gente en su peor día, cuando necesita ayuda, pero también es muy difícil estar ahí para ayudarla. Vemos a mucha gente que vive sin hogar, y ahora tenemos algunos grupos dentro del departamento de bomberos y de la ciudad que de verdad están trabajando para ayudar a esas personas en esas situaciones. Pero no podemos obligarlas a aceptar la ayuda, ¿no? Al final del día, la oportunidad de recibir ayuda puede estar ahí, pero si no quieres ayuda, no podemos imponértela."
+      },
+      "q09": {
+        "q": "¿Hay gente que elige seguir sin hogar?",
+        "a": "La hay, por un sinfín de razones. La mayoría tienen que ver con la salud mental. Hay personas que son bipolares, esquizofrénicas o alcohólicas crónicas. Y sienten que son una carga para sus familias o para la sociedad, por la razón que sea. Hacemos lo que podemos para ayudar a romper esos estigmas, para ellas y con ellas. Supongo que lo difícil es que no puedes ayudar a todo el mundo."
+      },
+      "q10": {
+        "q": "Es una buena respuesta. ¿Qué habilidades son las más importantes para este trabajo?",
+        "a": "Como parece a primera vista, ¿no?, la condición física y las capacidades físicas importan. Pero eso no significa que tengas que ser el más grande, el más fuerte, el más alto, el más rápido. Tienes que tener la capacidad física para hacer el trabajo, pero lo más importante es la gente. Por eso la mayoría de nosotros entramos en esto.\n\nCada vez más de nuestras llamadas son de tipo médico. Todavía tienes que mantenerte en forma en las tareas físicas, en los simulacros y en todo lo demás, para atender a la gente en un incendio. Pero la relación que tienes con la gente, la empatía que puedes mostrarle en el lugar y la atención que le das, eso es lo que de verdad importa."
+      },
+      "q11": {
+        "q": "Así que tienes que ser fuerte física y mentalmente.",
+        "a": "Sí."
+      },
+      "q12": {
+        "q": "¿Qué estudios o formación necesitaste?",
+        "a": "Lo único que de verdad necesitas es una licencia de EMT, el curso de EMT, y estar certificado en Bombero 1 y Bombero 2. Bombero 1 y 2 es el programa aceptado a nivel nacional para un bombero de nivel inicial."
+      },
+      "q13": {
+        "q": "¿Como escribir, exámenes en papel, cosas así?",
+        "a": "Hay un examen en papel y cosas así. También hay partes como lo que hicimos en la academia juvenil, apoyar escaleras contra los edificios, hacer esos ejercicios físicos. Hay una parte en el aula, la que nos saltamos, porque no es ni de lejos tan divertida. En la academia juvenil nos centramos en lo más destacado de algunos de esos ejercicios físicos y en el trabajo en equipo que hace falta para el trabajo, mientras que la parte de estudios abarca de todo, desde los sistemas de rociadores hasta la construcción de edificios y la atención médica de emergencia.\n\nAsí que hoy en día tiene una base de estudios bastante buena. Hay programas de grado asociado por todas partes, y ahora también hay varios programas de licenciatura en ciencia del fuego y medicina de emergencia. Mi grado asociado es en ciencia del fuego y medicina de emergencia, y mi licenciatura es en gestión de emergencias."
+      },
+      "q14": {
+        "q": "¿Qué consejo le darías a alguien que empieza en esta carrera?",
+        "a": "Uf. Es una pregunta sencilla, y es una pregunta con mucha carga.\n\nLo que me encanta ver en la gente que entra en este trabajo son ganas de aprender y disposición para absorber la información. Cuando la gente empieza, aprende todo en el entorno de la academia, la parte del aula, y eso es una cosa. Pero luego, cuando sales al trabajo y empiezas a trabajar en el camión de bomberos, lo que más me importa es, no es la disposición a fallar, aunque eso también importa, es el deseo de seguir aprendiendo. Como dije, llevo mucho tiempo haciendo este trabajo, y cada día, es un cliché, pero cada día aprendo algo, ya sea sobre mí mismo, o sobre algún tema de atención médica, o simplemente sobre la gente en general.\n\nPorque la otra cara de eso es, es fácil decirlo, ¿no? Pero nos encontramos con gente de todos los niveles socioeconómicos, de todos los orígenes culturales, religiosos, de todo. Así que poder respetar y entender cualquier diferencia cultural que tengamos influye mucho en que esas personas mantengan su dignidad, o en que podamos darles la mejor atención posible. Así que mantener las ganas, mantener la disposición a aprender, marca una enorme diferencia."
+      },
+      "q15": {
+        "q": "Muy bien. ¿Estás orgulloso de lo que haces?",
+        "a": "Lo estoy. Hay trabajos y hay carreras. La gente va a trabajar, ¿no? Trabajas en un empleo. De joven, trabajas en un empleo para ganar algo de dinero para la gasolina, para ir a hacer lo que sea. Hay mucha gente que trabaja en un empleo, hace su trabajo y disfruta lo que hace. Se sientan en un escritorio, y eso está muy bien. Lo nuestro es un poco distinto. Lo nuestro es mucho más una carrera."
+      },
+      "q16": {
+        "q": "¿Qué oportunidades hay para ascender?",
+        "a": "Todo departamento de bomberos tiene algún tipo de estructura de rangos. Siempre va a haber más bomberos que conductores u oficiales, o al menos el mismo número, según el departamento. Aquí en Grand Rapids tenemos probablemente casi el doble de bomberos que de conductores y oficiales.\n\nNuestra estructura de rangos va de bombero, y luego el siguiente escalón sería operador de equipo, y teniente. No tienes que ser operador de equipo para llegar a teniente. Puede ayudar, porque entiendes por lo que pasa esa otra persona de tu equipo, pero no tienes que ascender a ese puesto. Hay dos tenientes en cada compañía de la ciudad, porque trabajamos en tres turnos. Cada unidad, cada vehículo que tenemos, cada día lleva al menos un bombero, un operador de equipo y un oficial. Ese oficial va a ser un teniente o un capitán.\n\nEl teniente está a cargo de ese equipo. Como hoy, soy teniente, así que hoy estoy a cargo de mi equipo. Esta es mi casa, vivo aquí. Soy un poco como el papá, en el sentido de que superviso lo que pasa, pero al final del día todos sabemos que la que manda es mamá, ¿no? Así que en mi caso el capitán es el verdadero jefe de todo. Él supervisa la unidad y la estación. Por encima de los capitanes hay dos jefes de batallón, uno en el norte de la ciudad y otro en el sur, que supervisan los dos batallones respectivos, norte y sur."
+      },
+      "q17": {
+        "q": "¿Y luego está el presidente?",
+        "a": "Y luego está el jefe de bomberos. Sí."
+      },
+      "q18": {
+        "q": "Supongo que tiene sentido.",
+        "a": "Así que hay espacio para ascender. Ahora mismo el departamento está pasando por una rotación de personal enorme, y esto pasa más o menos en todo el país ahora mismo. Todo el mundo pasó por esas congelaciones de contratación con la recesión económica, por la época de 2008, y todo el mundo se ha ido recuperando desde más o menos 2015. Así que hay muchos lugares que tuvieron congelaciones de contratación bastante grandes durante un tiempo, o que contrataron al mínimo de gente, y que ahora están creciendo y ampliando sus departamentos de bomberos.\n\nLos departamentos de bomberos, como principio general, son un campo profesional en crecimiento en el lado de carrera, porque ahora las comunidades más pequeñas están recurriendo a empleados de tiempo completo para cubrir sus departamentos de bomberos. Con los voluntarios, la exigencia es enorme. Yo empecé como voluntario, y no tengo más que respeto por la gente que lo hace. Pero las exigencias de formación, los avances tecnológicos, ahora tratamos con baterías de iones de litio y todo tipo de cosas que antes nunca tratábamos. Así que, a medida que todo esto ha crecido y avanzado, vemos muchas más comunidades donde ese grupo de voluntarios se ha reducido mucho. Hay comunidades que antes tenían 20 o 30 voluntarios muy constantes que ya no están."
+      },
+      "q19": {
+        "q": "¿Cómo ha cambiado tu trabajo desde que empezaste?",
+        "a": "Uy. Ha cambiado de muchas de esas mismas maneras que mencioné antes. La tecnología cambia, en todo, empezando por lo que se quema. Antes las casas de la gente estaban llenas de sofás rellenos de algodón, ¿no? Y ahora están hechos con un montón de espuma de poliestireno y polietileno y todo tipo de cosas químicas."
+      },
+      "q20": {
+        "q": "¿Eso arde peor?",
+        "a": "Un sofá tarda un poco, quizá, en prenderse. Pero una vez que ese sofá empieza a arder, lo que tiene dentro es como 100 a 300 galones de gasolina, según de qué esté hecho. Así que es un humo espeso, asqueroso y oscuro, y nos hace el trabajo mucho más difícil. Arde muy caliente y muy rápido, así que reconocer lo que puede salir mal puede cambiar mucho. Y al mismo tiempo que eso se vuelve más difícil, tenemos menos incendios, porque hacemos un mejor trabajo de detección temprana, y cada vez más gente tiene detectores de humo. Y son más graves. Le añade una complejidad rara.\n\nLa otra gran parte de eso es el volumen de llamadas en general. Como dije, las llamadas de emergencias médicas han subido muchísimo. Cuando empecé hace 10 años atendíamos unas 20.000 alarmas al año, y ahora atendemos 26.000 llamadas al año en la ciudad. Eso es en toda la ciudad, pero 6.000 llamadas más en 10 años es un crecimiento bastante considerable."
+      },
+      "q21": {
+        "q": "¿Qué te habría gustado saber antes de empezar?",
+        "a": "Me habría gustado saber cómo me iba a afectar el trabajo emocionalmente. No es fácil hacer este trabajo. Creo que es muy importante que la gente lo entienda, ya sea haciendo un par de acompañamientos en el camión, o con algo de contacto y hablando con la gente. Es muy fácil idealizar esta carrera, los edificios en llamas y salvar vidas, pero hay mucho más que eso."
+      },
+      "q22": {
+        "q": "¿Recomendarías esta carrera a otras personas?",
+        "a": "La recomendaría. Me encanta lo que hago. Como dije, creo que hay gente que quizá no tiene la capacidad física, o cree que no tiene la capacidad física. Y creo que mucha gente puede sorprenderse a sí misma. Piensa en tu paso por la academia juvenil. Siempre hay una o dos personas en cada una de esas clases a las que les incomoda meterse en los túneles el primer día, o gatear por el edificio, o que no creen que puedan sacar a rastras al maniquí. Y luego, ya al final del primer día, estamos tendiendo una manguera y podemos moverla solos, no solo con un compañero. Podemos dar esos pasos rápido. Creo que la confianza es enorme."
+      },
+      "q23": {
+        "q": "Bueno, esta es la última pregunta. ¿A cuántas llamadas de incendio has respondido de verdad, y cuántos incendios has apagado este año?",
+        "a": "De alguna manera, solo un par. Probablemente he estado en 10 incendios este año. Los incendios que hemos tenido en mi turno han sido en el norte de la ciudad. Va por rachas. No es culpa de nadie, no es nada de eso, simplemente así pasa. Nos encanta apagar incendios. Es lo que queremos hacer. Pero también significa que alguien está teniendo un día muy malo.\n\nAsí que este año, mi equipo y yo hemos apagado dos o tres donde tenemos la única manguera del camión, y apagamos el fuego, lo cual es muy divertido. No hay otra forma de decirlo. Poder entrar en la casa en llamas, asegurarte de que todos han salido y están a salvo, apagar ese fuego y proteger la propiedad, es simplemente fantástico."
+      },
+      "q24": {
+        "q": "Así que ser bombero es divertido.",
+        "a": "Sí. Sí."
       }
     }
   }

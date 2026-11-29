@@ -73,5 +73,112 @@
       "kit": "the kit",
       "end": "."
     }
+  },
+  "interview": {
+    "kicker": "interview",
+    "title": "An interview with a firefighter",
+    "lede": "An interview with a Grand Rapids firefighter, recorded on 23 November 2026. Edited for length and clarity.",
+    "pdf": "Read it as a PDF",
+    "pdfNote": "The same interview, as one file to print or keep (English).",
+    "q": "Interviewer",
+    "a": "Firefighter",
+    "qa": {
+      "q01": {
+        "q": "To start, what made you choose this career?",
+        "a": "I've always wanted to be a firefighter, since I was a little kid. My mom actually still has one of the pictures I made in kindergarten, the whole \"I want to be a firefighter\" thing. My dad's a paramedic and was a volunteer firefighter. So for me, it was always something I wanted to do."
+      },
+      "q02": {
+        "q": "Is your mom a police officer, by chance?",
+        "a": "No, she's a nurse."
+      },
+      "q03": {
+        "q": "The whole family likes helping people.",
+        "a": "Yep."
+      },
+      "q04": {
+        "q": "How did you get started in this job?",
+        "a": "I didn't grow up here. I grew up in a small town on the other side of the state. I started out as a volunteer firefighter when I was 18. The local community college by me has a fire science program, so I started looking at their education program for it, got in with the local fire department, and asked them, is there something I should be looking at doing? They absolutely supported it, and encouraged me to get my EMT license, some things that would help me stand out as I was going for a career position.\n\nAt the time, that was back in the recession, back in like 2008, so fire jobs were really hard to get. Government jobs in general were down because of the financial crisis, so it was a super competitive time to get into any fire department. I started working career fire for a small department up in Glen Arbor, where the Sleeping Bear Sand Dunes are. Even for that department, you had to have your Firefighter 1 and 2, and you had to have your EMT. I think there were like 30 people that put in for that job, for a little nowhere fire department.\n\nThen when I came down here, I tested in 2011, and again in 2016, when I got hired. Each of those times, close to 1,200 people were putting in for the job. Just a lot of people."
+      },
+      "q05": {
+        "q": "What does your typical day look like? We already answered that, but how do the other days go?",
+        "a": "Mondays are kind of a labor-intensive day, for making sure that all of the equipment is good to go. The rest of the weekdays, Tuesday, Wednesday, Thursday, Friday, we have two work periods and then a lunch hour kind of in the middle. But there's a lot bigger focus on wellness and being rested and things like that, because we're on duty for 24 hours at a time.\n\nSometimes we've got a scheduled training that we have to go to up at our training center, that you've been to. Other times we are going out doing building preplans and site visits, to be ready for emergencies, so we know where gas shutoffs are or where key boxes are at different buildings.\n\nSo each day is a little bit different, but we are getting in some sort of job-related training every day. The part that's the same every day is making sure all of our equipment's ready to go and that we're ready to respond, and then most days we're able to get a workout in. We eat together and shop together, because we live together all the time. So part of our day includes going to the store, checking out road closures, things like that too."
+      },
+      "q06": {
+        "q": "What do you enjoy most about this job?",
+        "a": "Every day is a little bit different. We go on a lot of the same types of calls every day, where it's somebody with trouble breathing, or a minor car crash, and those things kind of become routine to a point. But every one of those calls and every one of those people, they called 911 for a reason, right? Or somebody called 911 because they thought that somebody needed help. So the part that I really enjoy is being able to be there on somebody's worst day to help them."
+      },
+      "q07": {
+        "q": "It's pretty powerful.",
+        "a": "It is powerful, and it gets kind of heavy at times. I've been doing this for 18 years now, total, ten years here in the city, and it wears on you. You've got to find some healthy ways to vent and process things, because it's a lot."
+      },
+      "q08": {
+        "q": "I can see that. Perfect segue into the next part: what is the hardest part of your job?",
+        "a": "The hardest part is kind of that same thing, right? It's awesome to be able to help people on their worst day, when they need help, but it's also really hard to be there to help them. We see a lot of people experiencing homelessness, and we've got some groups inside of the fire department and the city now that are really working to help those people in those situations. But we can't make them take the help, right? At the end of the day, the opportunity can be there for you to get help, but if you don't want help, we can't force it upon you."
+      },
+      "q09": {
+        "q": "Are there people choosing to stay homeless?",
+        "a": "There are, for a myriad of reasons. Most of them are mental health related. There's people that are bipolar, schizophrenic, or chronic alcoholics. And they feel like they're a burden on their families or on society, for whatever reason. We do what we can to help break down those stigmas, for them and with them. I guess the hard part is you can't help everybody."
+      },
+      "q10": {
+        "q": "That's a good answer. What skills are most important for this job?",
+        "a": "As it seems on the surface, right, the physical fitness and physical abilities matter. But that doesn't mean that you've got to be the biggest, strongest, tallest, fastest. You have to have the physical ability to do the job, but the bigger thing is people. That's why most of us got into it.\n\nMore and more of our call responsibilities are medical related. You've still got to stay sharp on the physical tasks, and in the drills and everything else, to take care of people at a fire. But the relationship that you have with people, the empathy that you can show people on a scene and provide them care, that's what really matters."
+      },
+      "q11": {
+        "q": "So you've got to be physically and mentally strong.",
+        "a": "Yep."
+      },
+      "q12": {
+        "q": "What education or training did you need?",
+        "a": "The only thing really that you need is an EMT license, the EMT class, and being certified in Firefighter 1 and Firefighter 2. Fire 1 and 2 is the nationally accepted curriculum for an entry-level firefighter."
+      },
+      "q13": {
+        "q": "Like some writing, paper tests, stuff like that?",
+        "a": "There is a paper test and stuff involved in it. There's also components like what we did at the youth academy, throwing ladders against buildings, doing those physical drills. There is a classroom component, the part that we skipped over, because it's not nearly as much fun. In the youth academy we focus on the highlights of some of those physical drills and the teamwork that's required to do the job, whereas the education side of it goes into everything from sprinkler systems to building construction to emergency medical care.\n\nSo it has a pretty decent educational foundation anymore. There's associate's degree programs for it all over the place, and there's several bachelor's programs in fire science and emergency medicine now too. My associate's degree is in fire science and emergency medicine, and my bachelor's degree is in emergency management."
+      },
+      "q14": {
+        "q": "What advice would you give to someone starting in this career?",
+        "a": "Ooh. It's a simple question, and it's a loaded question.\n\nThe thing that I love to see in people coming into this job is an eagerness to learn and a willingness to absorb the information. When people first come on, they're learning everything in the academy setting, the classroom side, and that's one thing. But then when you come out to the workforce and you're starting to work on the fire truck, the piece that matters the most for me is, it's not a willingness to fail, but that matters too, it's the desire to keep learning. Like I said, I've been doing this job for a long time, and every day, it's cliche, but every day I learn something, if it's about myself, or about some sort of medical care thing, or just about people in general.\n\nBecause the other side of that is, it's easy to say, right? But we encounter people from every different socioeconomic background, every different cultural background, religious, anything and everything. So being able to respect and understand any cultural differences that we have plays a big part in those individuals either maintaining their dignity, or helping us provide the best care possible. So staying eager, staying willing to learn, makes a huge difference."
+      },
+      "q15": {
+        "q": "All right. Are you proud of what you do?",
+        "a": "I am. There's jobs and then there's careers. People go to work, right? You work at a job. A young kid, you're working at a job to get some money to pay for gas, to go do whatever. There's a lot of people that work at a job, and they do their job, they enjoy what they do. They sit at a desk, and that's all fine. Ours is a little bit different. Ours is a lot more career-based."
+      },
+      "q16": {
+        "q": "What opportunities are there for advancement?",
+        "a": "Every fire department has a rank structure of some sort. There's always going to be more firefighters than there are drivers or officers, or at least the same number, depending on the department. Here in Grand Rapids, we have probably close to twice as many firefighters as we do drivers and officers.\n\nOur rank structure goes firefighter, and then the next step up would be equipment operator, and lieutenant. You do not have to be an equipment operator to become a lieutenant. It can help, because you understand what that other person in your crew is going through, but you don't have to be promoted to it. There's two lieutenants on every company in the city, because we run three shifts. Each rig, each apparatus that we have, every day is staffed with at least one firefighter, one equipment operator and one officer. That officer is either going to be a lieutenant or a captain.\n\nThe lieutenant is in charge of that crew. Like today, I'm a lieutenant, so today I'm in charge of my crew. This is my house, I live here. I'm kind of like dad, in the sense that I oversee what's going on, but at the end of the day, we all know mom's in charge, right? So in my case, the captain's the actual boss over all of it. He oversees the rig and the station. Above the captains, there's two battalion chiefs, one on the north end of town and one on the south end of town, that oversee the two respective battalions, north and south."
+      },
+      "q17": {
+        "q": "And then there's the president?",
+        "a": "And then there's the fire chief. Yeah."
+      },
+      "q18": {
+        "q": "I guess that makes sense.",
+        "a": "So there's room for advancement. The department right now is going through a huge amount of turnover, and this is kind of countrywide right now. Everybody went through these hiring freezes with the economic recession, in that '08 time frame, and everybody's been recovering since roughly 2015. So there's a lot of places that had pretty big hiring freezes for a while, or hired minimum people, that are now growing and expanding their fire departments.\n\nFire departments, as a general principle, it's a growing career field on the career side of things, because smaller communities are now turning to full-time employees to staff their fire departments. With the volunteers, it's a huge demand. I started off as a volunteer, and I have nothing but respect for the people that do it. But the training demands, the technology advancements, we deal with lithium-ion batteries and all sorts of other things now that we never used to. So as all of these things have grown and advanced, we're seeing a lot more communities where that volunteer pool has really shrunk down. There's communities that used to have 20 or 30 very steady volunteers that are gone."
+      },
+      "q19": {
+        "q": "How has your job changed since you started?",
+        "a": "Oh boy. It's changed in a lot of those same ways that I mentioned earlier. The technology changes, in everything from what's on fire. It used to be people's houses were filled with cotton-stuffed couches, right? And now they're made with a bunch of styrofoam and polyethylene and all sorts of chemical stuff."
+      },
+      "q20": {
+        "q": "Does that burn worse?",
+        "a": "A couch, it takes a little bit, maybe, to get it ignited. But once that couch starts burning, the stuff that's in it is like 100 to 300 gallons of gasoline, depending on what it's made up of. So it's thick, nasty, dark smoke, and it makes our job a lot harder. It's burning really hot and really fast, so the recognition of what can go bad can really change. And at the same time that that's getting harder, we're having less fires, because we do a better job with early recognition, and more and more people have smoke detectors. And they're more severe. It adds a weird complexity to it.\n\nThe other big piece of that is the call volume in general. Like I said, the emergency medical calls are way up. When I started 10 years ago, we were running around 20,000 alarms a year, and now we're running 26,000 calls a year in the city. That's citywide, but 6,000 calls over 10 years is a pretty substantial amount of growth."
+      },
+      "q21": {
+        "q": "What is something you wish you had known before starting?",
+        "a": "I wish I would have known how the job would impact me emotionally. It's not easy to do this job. I think it's very important that people have an understanding, either doing a couple of ride-alongs, or some exposure and talking to people. It's really easy to romanticize this career, the burning buildings and saving lives, but there's a lot more to it than that."
+      },
+      "q22": {
+        "q": "Would you recommend this career to others?",
+        "a": "I would recommend it. I love what I do. Like I said, I think people maybe don't have the physical ability, or they think they don't have the physical ability. And I think a lot of people can surprise themselves. Think back to your time coming through the youth academy. We always have one or two people in every one of those classes that are uncomfortable going into the tunnels the first day, or crawling through the building, or they don't think they can drag the mannequin out. And then even by the end of the first day, we're stretching a hose line and we're able to move it alone, not just with a partner. We're able to take those steps quickly. I think confidence is huge."
+      },
+      "q23": {
+        "q": "Okay, this is the last question. How many fire calls have you actually responded to, and how many fires have you put out this year?",
+        "a": "Somehow only a couple. I've probably been at 10 fires this year. The fires that we've had on my shift have been on the north end of town. It ebbs and flows. It's nobody's fault, it's nothing like that, it's just kind of how it happens. We love putting out fires. That's what we want to do. But it also means somebody's having a really bad day.\n\nSo this year, my crew and I, we've put out two or three where we have the only hose line off the truck, and we put out the fire, which is so much fun. There's no other way to put it. Being able to go into the burning house, make sure that everybody's out and safe, get that fire put out and preserve property, it's just fantastic."
+      },
+      "q24": {
+        "q": "So being a firefighter is fun.",
+        "a": "Yes. Yes."
+      }
+    }
   }
 }
