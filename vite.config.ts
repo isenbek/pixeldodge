@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { kitBoot } from "@tinymachines/kit/vite";
 import { execSync } from "child_process";
 import { readFileSync } from "fs";
 import { APP } from "./src/app.config";
@@ -20,6 +21,7 @@ export default defineConfig({
   optimizeDeps: { exclude: ["@tinymachines/kit"] },
   plugins: [
     react(),
+    kitBoot(APP),
     // /seo.json: the page table for an account service that sends each address its own head
     { name: "kit-seo-json", apply: "build", generateBundle() { this.emitFile({ type: "asset", fileName: "seo.json", source: JSON.stringify({ site: APP.site, name: APP.name, pages: APP.pages }) }); } },
     VitePWA({

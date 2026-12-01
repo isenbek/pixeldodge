@@ -5,8 +5,10 @@ import { App } from "./App.tsx";
 import "./styles/globals.css";
 import { registerSW } from "@tinymachines/kit/lib/pwa";
 import { startTheme } from "@tinymachines/kit/lib/theme";
+import { startApp } from "@tinymachines/kit/lib/handoff";
 
-startTheme();
-registerSW();
-
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+startApp(() => {
+  startTheme();
+  registerSW();
+  createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+});
