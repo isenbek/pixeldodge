@@ -10,3 +10,4 @@ www: true
 api: { port: 8340 }
 # every word on a page comes from src/copy, in all three languages (kit check fails on a word written into a page)
 copy: strict
+boot: { off: "waits for its wave of the rollout" }

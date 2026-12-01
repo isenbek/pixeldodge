@@ -68,4 +68,5 @@ export const APP: AppConfig = {
   ],
   defaultShortcuts: ["play", "theme"],
   frame: { header: { look: true } },
+  boot: { off: "waits for its wave of the rollout" },
 };
