@@ -1,0 +1,16 @@
+# MAD Protocol's front door. All an app writes; its name, mark and colours come from its own app.config and theme.
+line: "Eight feet of robot. One pit. Hold it."
+enter: Play now
+door: open
+face: mono
+move:
+  piece: pit
+  say: "Seen from above, an armored robot stands in a diamond-shaped pit and turns to face small figures that run at it. A number under it goes up to 100."
+  note: "Drawn for this page. The game itself is in three dimensions."
+pictures:
+  - { at: 7.4, says: "They keep coming.", alt: "The robot in the pit, half of its edge lit, figures running in" }
+  - { at: 15.2, says: "First side to 100.", alt: "The whole edge of the pit lit, and the number 100" }
+lines:
+  - { title: "You are the robot", text: "Armored, eight feet tall, with one squadmate." }
+  - { title: "They are people", text: "Small, quick, and there are more of them." }
+  - { title: "In your browser", text: "Nothing to install. It keeps working with no network." }

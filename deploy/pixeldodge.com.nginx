@@ -11,6 +11,34 @@ server {
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
 
+    # the front door (app.yaml front: true, docs/front-door.md): / is the app for a reader who is in, and the door for
+    # anyone else. The door is the folder _front/ of the build and nothing more: no word or file of the app is in it
+    location = /_kit/entered {
+        internal;
+        if ($cookie_kit_in) { return 204; }
+        proxy_pass              http://127.0.0.1:8120/v1/auth/check;
+        proxy_pass_request_body off;
+        proxy_set_header        Content-Length "";
+        proxy_set_header        Host $host;     # the account service knows the site by it
+        proxy_set_header        X-Forwarded-Host $host;     # nginx's own, never the visitor's
+        proxy_set_header        Forwarded "";
+        proxy_set_header        X-Original-Method $request_method;
+        proxy_set_header        Origin $http_origin;
+        proxy_set_header        X-Forwarded-Proto $scheme;
+        gzip                    off;    # its answers name the member
+    }
+    location = /_front/in { add_header Set-Cookie "kit_in=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure; HttpOnly" always; add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; return 302 /; }
+    location = / {
+        auth_request            /_kit/entered;
+        error_page 401 403 500 = @kit_front;
+        add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; add_header Content-Security-Policy-Report-Only "default-src 'self' data: blob: https://cdn.tinymachines.ai wss://cdn.tinymachines.ai; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.tinymachines.ai; style-src 'self' 'unsafe-inline' https://cdn.tinymachines.ai; font-src 'self' data: https://cdn.tinymachines.ai; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-uri /api/v1/auth/csp" always;
+        try_files /index.html =404;
+    }
+    location @kit_front { add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; add_header Content-Security-Policy-Report-Only "default-src 'self' data: blob: https://cdn.tinymachines.ai wss://cdn.tinymachines.ai; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.tinymachines.ai; style-src 'self' 'unsafe-inline' https://cdn.tinymachines.ai; font-src 'self' data: https://cdn.tinymachines.ai; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-uri /api/v1/auth/csp" always; try_files /_front/index.html =404; }
+    location = /_front/index.html { add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; add_header Content-Security-Policy-Report-Only "default-src 'self' data: blob: https://cdn.tinymachines.ai wss://cdn.tinymachines.ai; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.tinymachines.ai; style-src 'self' 'unsafe-inline' https://cdn.tinymachines.ai; font-src 'self' data: https://cdn.tinymachines.ai; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-uri /api/v1/auth/csp" always; try_files /_front/index.html =404; }
+    location = /_front/ { add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; return 302 /; }
+    location ^~ /_front/ { add_header Cache-Control "public, max-age=31536000, immutable" always; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; try_files $uri =404; }
+
     # compressed on the way out: the script, the styles and the API's JSON are a third to a seventh of their size
     # gzipped, which is most of a phone's wait. Not the account service's answers (gzip off there: they carry
     # sign-in secrets beside what a visitor typed), and nothing already compressed (nginx leaves a body that has a
@@ -22,6 +50,11 @@ server {
     gzip_min_length 1024;
     gzip_types text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml application/wasm;
 
+    # the app's own (app.yaml nginx.proxies and nginx.server), ahead of the kit's /api/
+    include snippets/secret-paths.conf;
+    include snippets/human-gate.conf;
+    location = /__gate/on { auth_request off; default_type text/plain; add_header Cache-Control "no-store" always; return 200 "on\n"; }
+
     # sign-in, the account and Your files: the kit's account service, shared by every app on the kit (kit-accounts,
     # accounts.tinymachines.ai); its own Host names the site. The match is exact (a regex location wins over the
     # prefix one below), and the rewrite strips /api, as the trailing slash does on a host without an API of its own.
@@ -30,6 +63,8 @@ server {
         proxy_pass              http://127.0.0.1:8120;
         proxy_http_version      1.1;
         proxy_set_header        Host $host;
+        proxy_set_header        X-Forwarded-Host $host;     # nginx's own, never the visitor's
+        proxy_set_header        Forwarded "";
         proxy_set_header        X-Real-IP $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header        X-Forwarded-Proto $scheme;
@@ -42,6 +77,8 @@ server {
         proxy_pass              http://127.0.0.1:8340;
         proxy_http_version      1.1;
         proxy_set_header        Host $host;
+        proxy_set_header        X-Forwarded-Host $host;     # nginx's own, never the visitor's
+        proxy_set_header        Forwarded "";
         proxy_set_header        X-Real-IP $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header        X-Forwarded-Proto $scheme;
@@ -94,6 +131,8 @@ server {
         proxy_pass              http://127.0.0.1:8135;
         proxy_http_version      1.1;
         proxy_set_header        Host $host;
+        proxy_set_header        X-Forwarded-Host $host;     # nginx's own, never the visitor's
+        proxy_set_header        Forwarded "";
         proxy_set_header        X-Real-IP $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header        X-Forwarded-Proto $scheme;
@@ -107,6 +146,8 @@ server {
         proxy_pass              http://127.0.0.1:8135;
         proxy_http_version      1.1;
         proxy_set_header        Host $host;
+        proxy_set_header        X-Forwarded-Host $host;     # nginx's own, never the visitor's
+        proxy_set_header        Forwarded "";
         proxy_set_header        X-Real-IP $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header        X-Forwarded-Proto $scheme;

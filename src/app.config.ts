@@ -19,6 +19,8 @@ export const APP: AppConfig = {
   prefix: "pixeldodge",
   yourFiles: "/files",
   logo: "/logo.svg",
+  // the picture a shared link shows, the card the page's own head names: said here for the front door, whose head has none without it
+  sharePicture: "https://cdn.tinymachines.ai/api/v1/card?url=https%3A%2F%2Fpixeldodge.com%2F",
   protocol: "web+pixeldodge",
   build,
   copy: { en, es, ja },

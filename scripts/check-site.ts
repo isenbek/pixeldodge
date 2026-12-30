@@ -41,6 +41,18 @@ await page.setViewport({ width: 390, height: 844 });
 const text = (sel: string) => page.evaluate((s) => document.querySelector(s)?.textContent?.trim() ?? "", sel);
 const clickText = (sel: string, t: string) => page.evaluate((s, t) => { const el = [...document.querySelectorAll<HTMLElement>(s)].find((e) => e.textContent?.includes(t)); el?.click(); return !!el; }, sel, t);
 
+// 0. The front door (app.yaml front): where it answers at /, as on the live site, a stranger meets it first, and its button goes to
+// the app with no sign-in. The rest of this is a reader who has pressed it, in every browser it opens. A served build has the app at /
+const doorKey = { name: "kit_in", value: "1", domain: new URL(origin).hostname, path: "/", secure: true };
+await page.goto(`${origin}/`, { waitUntil: "networkidle0" });
+if (await page.$('[data-k="front-door"]')) {
+  await Promise.all([page.waitForNavigation({ waitUntil: "networkidle0" }), page.click('[data-k="enter"] button')]);
+  ok(!!(await page.$("#root > *")) && !(await page.$('[data-k="front-door"]')) && new URL(page.url()).pathname === "/", `the front door: its button goes straight into the app (${page.url()})`);
+  await browser.setCookie(doorKey);
+  const make = browser.createBrowserContext.bind(browser);
+  browser.createBrowserContext = async (...a) => { const c = await make(...a); await c.setCookie(doorKey); return c; };
+}
+
 // 1. every page, the frame, no Sign in
 for (const p of ["/", "/theme", "/sensors", "/scan", "/app", "/share", "/account", "/files", "/developers", "/firefighter", "/nowhere"]) {
   await page.goto(`${origin}${p}`, { waitUntil: "networkidle0" });

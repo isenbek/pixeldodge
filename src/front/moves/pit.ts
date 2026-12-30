@@ -1,0 +1,23 @@
+// The pit: seen from above, one armored robot in the middle of a pit, and small figures that come for it. While it holds the
+// pit its count goes up, and at 100 it has won. It is drawn for this page; the game itself is in three dimensions.
+import { clamp, ease, night, rough, type Piece } from "../door";
+
+const LENGTH = 18, MANY = 26, OVER = 14.6;
+const COME = Array.from({ length: MANY }, (_, i) => ({ a: rough(i * 11 + 2) * Math.PI * 2, at: 0.3 + (i / MANY) * (OVER - 3), stop: 0.42 + rough(i * 11 + 5) * 0.4 }));
+export const pit: Piece = {
+  length: LENGTH, still: 9.2,
+  paint(g, { w, h, t, told, look, stage }) {
+    const now = told === null ? t : told * OVER, dark = night(look), cx = stage.x + stage.w / 2, cy = stage.y + stage.h * 0.46, R = Math.min(stage.w * 0.42, stage.h * 0.36), off = 1 - ease(now, LENGTH - 1, LENGTH - 0.1), green = dark ? "#3dff8a" : "#0b7a3e", foe = dark ? "#ffb14a" : "#a55300", won = clamp((now - 0.8) / (OVER - 0.8)), far = Math.hypot(w, h) * 0.55;
+    g.fillStyle = look.ground; g.fillRect(0, 0, w, h); g.strokeStyle = look.line; g.lineWidth = 1; g.save(); g.translate(cx, cy); g.rotate(Math.PI / 4); const step = R * 0.36, reach = Math.ceil(far * 1.6 / step); g.globalAlpha = 0.6; for (let i = -reach; i <= reach; i++) { g.beginPath(); g.moveTo(i * step, -reach * step); g.lineTo(i * step, reach * step); g.moveTo(-reach * step, i * step); g.lineTo(reach * step, i * step); g.stroke(); } g.globalAlpha = 1;
+    // the pit: the mark's own diamond, filling along its edge as the count goes up
+    g.fillStyle = dark ? "#0d1a16" : "#dcebdf"; const q = R * 0.72; g.fillRect(-q, -q, q * 2, q * 2); g.strokeStyle = look.line; g.lineWidth = R * 0.055; g.strokeRect(-q, -q, q * 2, q * 2); g.strokeStyle = green; g.globalAlpha = off; g.beginPath(); g.moveTo(-q, -q); let left = won * 4; for (const [x, y, px, py] of [[q, -q, -q, -q], [q, q, q, -q], [-q, q, q, q], [-q, -q, -q, q]] as const) { if (left <= 0) break; const k = Math.min(1, left); g.lineTo(px + (x - px) * k, py + (y - py) * k); left -= 1; } if (won > 0) g.stroke(); g.restore();
+    // who is nearest is who it faces
+    let face = -Math.PI / 2, best = 99, shot: { x: number; y: number; k: number } | null = null; const seen = COME.map((c) => { const u = now - c.at, d = R * 1.05 * c.stop + (far - R * c.stop) * (1 - ease(u, 0, 2.2)), x = cx + Math.cos(c.a) * d, y = cy + Math.sin(c.a) * d; if (u > 1.5 && u < 2.7 && Math.abs(u - 2.1) < best) { best = Math.abs(u - 2.1); face = c.a; } if (u > 2.15 && u < 2.35) shot = { x, y, k: (u - 2.15) / 0.2 }; return { ...c, u, x, y }; });
+    const m = R * 0.05; for (const { u, x, y, a } of seen) { if (u <= 0) continue; const out = clamp((u - 2.3) / 0.8); if (out >= 1) continue; g.globalAlpha = off * (1 - out) * Math.min(1, u * 3); g.fillStyle = foe; g.strokeStyle = foe; g.lineWidth = 2.5; if (out > 0) { for (let i = 0; i < 6; i++) { const b = a + i * 1.05, d = m + out * R * 0.2; g.fillRect(x + Math.cos(b) * d - 2.5, y + Math.sin(b) * d - 2.5, 5, 5); } continue; } g.save(); g.translate(x, y); g.rotate(a + Math.PI); g.beginPath(); g.arc(0, 0, m, 0, Math.PI * 2); g.fill(); const st = Math.sin(now * 9 + a * 5) * m * 0.7; g.fillRect(-m * 0.4 + st, m * 1.05, m * 1.1, m * 0.7); g.fillRect(-m * 0.4 - st, -m * 1.75, m * 1.1, m * 0.7); g.restore(); }
+    // the robot
+    const s = R * 0.17; g.globalAlpha = 1; if (shot) { const f = shot as { x: number; y: number; k: number }; g.strokeStyle = green; g.lineWidth = 5 * (1 - f.k) + 1; g.beginPath(); g.moveTo(cx + Math.cos(face) * s * 1.9, cy + Math.sin(face) * s * 1.9); g.lineTo(f.x, f.y); g.stroke(); }
+    g.save(); g.translate(cx, cy); g.rotate(face); const steel = dark ? "#b9c7d3" : "#33424f", deep = dark ? "#5f7182" : "#1a2530"; g.fillStyle = "#00000044"; g.fillRect(-s * 0.9 + 8, -s * 1.7 + 10, s * 1.8, s * 3.4); g.fillStyle = deep; for (const y of [-1, 1]) { g.beginPath(); g.roundRect(-s * 0.75, y * s * 1.32 - s * 0.45, s * 1.5, s * 0.9, s * 0.16); g.fill(); g.fillRect(s * 0.3, y * s * 1.32 - s * 0.16, s * 1.7, s * 0.32); } g.fillStyle = steel; g.beginPath(); g.roundRect(-s * 0.85, -s * 0.95, s * 1.7, s * 1.9, s * 0.25); g.fill(); g.fillStyle = deep; g.beginPath(); g.roundRect(-s * 0.35, -s * 0.5, s * 0.95, s, s * 0.2); g.fill(); g.fillStyle = "#3dff8a"; g.fillRect(s * 0.3, -s * 0.34, s * 0.2, s * 0.68); g.restore();
+    // the count
+    const size = clamp(stage.h * 0.1, 34, 76); g.globalAlpha = off; g.fillStyle = green; g.font = `700 ${size}px "IBM Plex Mono", monospace`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(String(Math.round(won * 100)), cx, stage.y + stage.h * 0.98); g.globalAlpha = 1; g.textAlign = "left";
+  },
+};

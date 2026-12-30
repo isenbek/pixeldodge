@@ -10,3 +10,12 @@ www: true
 api: { port: 8340 }
 # every word on a page comes from src/copy, in all three languages (kit check fails on a word written into a page)
 copy: strict
+# The live site file's own guards, said here so that kit nginx writes them too and can never drop them: hidden and secret file
+# names refused, and the human check (~/projects/kit-gate), whose mark is the last line
+nginx:
+  server: |
+    include snippets/secret-paths.conf;
+    include snippets/human-gate.conf;
+    location = /__gate/on { auth_request off; default_type text/plain; add_header Cache-Control "no-store" always; return 200 "on\n"; }
+# The front door (the kit's docs/front-door.md): src/front/. true: / is the door for a reader who is not in, and the app for one who is
+front: true
